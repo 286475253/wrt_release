@@ -177,7 +177,7 @@ stage_pre_install_source_fixes() {
         trim_openclash_geosite
         trim_openclash_zashboard
     fi
-    update_smartdns
+    #update_smartdns
     update_mwan3_fw4
     if docker_stack_patches_enabled; then
         update_dockerman
