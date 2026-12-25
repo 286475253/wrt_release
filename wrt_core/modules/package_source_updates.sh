@@ -89,7 +89,7 @@ add_timecontrol() {
       #  echo "错误：从 $LUCI_APP_SMARTDNS_REPO 克隆 luci-app-smartdns 仓库失败" >&2
       #  exit 1
    # fi
-}
+#}
 
 
 update_mwan3_fw4() {
