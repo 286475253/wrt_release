@@ -313,7 +313,7 @@ fix_hash_value() {
        # "320c99a65ca67a98d11a45292aa99b8904b5ebae5b0e17b302932076bf62b1ec" \
         #"43e58467690476a77ce644f9dc246e8a481353160644203a1bd01eb09c881275" \
        # "smartdns"
-}
+#}
 
 
 update_ath11k_fw() {
