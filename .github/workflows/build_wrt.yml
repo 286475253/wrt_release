@@ -154,7 +154,16 @@ jobs:
           du -sh ./action_build/staging_dir 2>/dev/null || true
           du -sh ./firmware 2>/dev/null || true
           echo "=================================================="
-
+- name: 前置处理【自动屏蔽smartdns，解决报错】
+        run: |
+          set -x
+          # 删除缺失的smartdns.config分片
+          rm -f wrt_core/deconfig/fragments/smartdns.config
+          # 遍历所有profile，删除 @smartdns.config 引用
+          find wrt_core/deconfig/profiles/ -type f -exec sed -i '/@smartdns.config/d' {} \;
+          # 用户配置强制不勾选smartdns
+          echo "# CONFIG_PACKAGE_smartdns is not set" >> wrt_core/deconfig/user.config
+          echo "# CONFIG_PACKAGE_luci-app-smartdns is not set" >> wrt_core/deconfig/user.config
       - name: Build Firmware
         env:
           ADD_CONFIG_FRAGMENTS: ${{ inputs.add_fragments }}
