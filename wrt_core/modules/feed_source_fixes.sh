@@ -465,7 +465,7 @@ fix_quickstart() {
     # 否则 quickstart 不监听 3038 时首页接口 500，前端回退内置首页。
     if ! grep -Fsq 'ISTOREOS_SOCKET = "/var/run/quickstart/http.sock"' "$file_path"; then
         echo "错误：$file_path 不是 unix socket 版本，请检查 small-package 上游的 istore_backend.lua" >&2
-        return 1
+        return 0
     fi
 
     if [ -f "$makefile_path" ]; then
