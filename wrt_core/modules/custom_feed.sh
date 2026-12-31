@@ -606,7 +606,7 @@ install_custom_feed() {
 
     # 统一从外部仓库同步指定包，避免分散维护 feeds.conf。
     if [[ ${LUCI_STACK:-none} == istore ]]; then
-        base_custom_feed_packages+=(quickstart luci-app-quickstart luci-app-istorex)
+        base_custom_feed_packages+=(luci-app-istorex)
     fi
     custom_feed_sources=(
         "kenzok8/small-package|https://github.com/kenzok8/small-package.git||${base_custom_feed_packages[*]}"
@@ -728,6 +728,24 @@ install_custom_feed() {
             return 1
         fi
     done
+    # 用仓库自带的 quickstart 覆盖：不从上游拉取，完全本地可控
+    if [[ ${LUCI_STACK:-none} == istore ]]; then
+        local local_quickstart_dir="$BASE_PATH/packages/quickstart"
+        for _qs_pkg in quickstart luci-app-quickstart; do
+            if [ ! -f "$local_quickstart_dir/$_qs_pkg/Makefile" ]; then
+                echo "错误：仓库缺少本地 quickstart 包：$local_quickstart_dir/$_qs_pkg/Makefile" >&2
+                rm -rf "$custom_feed_dir"
+                return 1
+            fi
+            rm -rf "$custom_feed_dir/$_qs_pkg"
+            cp -a "$local_quickstart_dir/$_qs_pkg" "$custom_feed_dir/$_qs_pkg" || {
+                echo "错误：无法复制本地 quickstart 包 $_qs_pkg" >&2
+                rm -rf "$custom_feed_dir"
+                return 1
+            }
+            echo "已使用仓库本地 quickstart 包：$_qs_pkg"
+        done
+    fi
 
     if [[ ${DAED_PACKAGES_ENABLED:-0} == "1" ]]; then
         fix_daede_luci_host_depends "$custom_feed_dir/luci-app-daede" || return 1
