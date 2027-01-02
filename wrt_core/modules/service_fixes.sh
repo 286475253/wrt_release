@@ -89,9 +89,9 @@ update_geoip() {
 
 
 fix_easytier_lua() {
-    local file_path="$(get_custom_feed_package_dir)/luci-app-easytier/luasrc/model/cbi/easytier.lua"
-    if [ -f "$file_path" ]; then
-        sed -i 's/util.pcdata/xml.pcdata/g' "$file_path"
+    local easytier_lua_path="$(get_custom_feed_package_dir)/luci-app-easytier/luasrc/model/cbi/easytier.lua"
+    if [ -f "$easytier_lua_path" ]; then
+        sed -i 's/util.pcdata/xml.pcdata/g' "$easytier_lua_path"
     fi
 }
 
